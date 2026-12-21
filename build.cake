@@ -193,7 +193,7 @@ Task("AppVeyor-Build_Number")
 	{
 		UpdateAssemblyInfo = false,
 		OutputType = GitVersionOutput.BuildServer,
-		Verbosity = GitVersionVerbosity.Quiet,
+		Verbosity = GitVersionVerbosity.Quiet, // Intentionally set to Quiet because GitVersion v7 in BuildServer mode writes some logs to stderr which would be interpreted as errors.
 		LogFilePath = MakeAbsolute(File($"{outputDir}gitversion.BuildServer.log")).FullPath,
 		MinToolVersion = 7,
 	});
