@@ -212,7 +212,7 @@ Task("Clean")
 
 	// Clean previous artifacts
 	Information("Cleaning {0}", outputDir);
-	if (DirectoryExists(outputDir)) SafeCleanDirectory(outputDir);
+	if (DirectoryExists(outputDir)) SafeCleanDirectory(outputDir, true);
 	else CreateDirectory(outputDir);
 
 	// Create folder for code coverage report
