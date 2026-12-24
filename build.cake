@@ -100,9 +100,7 @@ Setup(context =>
 	if (!DirectoryExists(outputDir)) CreateDirectory(outputDir);
 	versionInfo = GitVersion(new GitVersionSettings()
 	{
-		UpdateAssemblyInfo = false,
 		OutputType = GitVersionOutput.Json,
-		Verbosity = GitVersionVerbosity.Diagnostic,
 		LogFilePath = MakeAbsolute(File($"{outputDir}gitversion.json.log")).FullPath,
 		MinToolVersion = 7,
 	});
